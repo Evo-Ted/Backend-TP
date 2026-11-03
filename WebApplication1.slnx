@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DataAccess/DataAccess.csproj" Id="08ef80ea-940f-438b-b83e-8ffe7ed048ad" />
+  <Project Path="Service/Service.csproj" Id="1ef0c615-bcb2-4ff7-819a-d554a341161c" />
+  <Project Path="WebApplication1/Bank.csproj" />
+</Solution>
