@@ -22,7 +22,7 @@ namespace Bank.Controllers
         {
             var customer = this._customerService.GetAll();
 
-            return Ok(new { message = "Success" });
+            return Ok(customer);
         }
 
         // GET api/<CustomerController>/5
@@ -36,7 +36,7 @@ namespace Bank.Controllers
                 return NotFound();
             }
 
-            return Ok(new { message = "Success"});
+            return Ok(customer);
         }
 
         // POST api/<CustomerController>
@@ -77,7 +77,7 @@ namespace Bank.Controllers
                 return NotFound();
             }
 
-            return Ok(deletedCustomer);
+            return NoContent();
         }
     }
 }

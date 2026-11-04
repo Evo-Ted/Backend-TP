@@ -38,24 +38,10 @@ namespace Service
             };
         }
 
-        CustomerDTO ICustomerService.CreateCustomer(CustomerDTO customer)
-        {
-            CustomerEntity entity = this.ToEntity(customer);
-            entity = this.dataAccess.InsertInto(entity);
-            CustomerDTO dto = this.ToDTO(entity);
-
-            return dto;
-        }
-
-        bool ICustomerService.DeleteCustomer(int id)
-        {
-            return this.dataAccess.Delete(id);
-        }
-
         List<CustomerDTO> ICustomerService.GetAll()
         {
             List<CustomerEntity> entities = this.dataAccess.Select();
-            
+
             List<CustomerDTO> customersList = entities.Select(entity => new CustomerDTO()
             {
                 Id = entity.Id,
@@ -75,11 +61,26 @@ namespace Service
             return dto;
         }
 
+        CustomerDTO ICustomerService.CreateCustomer(CustomerDTO customer)
+        {
+            CustomerEntity entity = this.ToEntity(customer);
+            entity = this.dataAccess.InsertInto(entity);
+            CustomerDTO dto = this.ToDTO(entity);
+
+            return dto;
+        }
+
         CustomerDTO ICustomerService.UpdateCustomer(CustomerDTO customer)
         {
             CustomerEntity entity = this.ToEntity(customer);
             this.dataAccess.Modify(entity);
             return this.ToDTO(entity);
         }
+
+        bool ICustomerService.DeleteCustomer(int id)
+        {
+            return this.dataAccess.Delete(id);
+        }
+
     }
 }
