@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DataAccess
+namespace DataAccess.Account
 {
     public class EfAccountDataAccess : IAccountDataAccess
     {
@@ -46,10 +46,10 @@ namespace DataAccess
             return account;
         }
 
-        public bool Delete(int id)
+        public bool Delete(AccountEntity entity)
         {
             var account = _context.Accounts
-                .FirstOrDefault(account => account.Id == id);
+                .FirstOrDefault(account => account.Id == entity.Id);
             if (account is null)
             {
                 return false;

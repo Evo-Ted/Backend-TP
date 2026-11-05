@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Service;
+using Service.Account;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -76,9 +76,9 @@ namespace Bank.Controllers
 
         // DELETE api/<AccountController>/5
         [HttpDelete("{id}")]
-        public ActionResult<bool> Delete(int id)
+        public ActionResult<bool> Delete([FromBody] AccountDTO account)
         {
-            var deletedAccount = this._accountService.DeleteAccount(id);
+            var deletedAccount = this._accountService.DeleteAccount(account);
 
             if (deletedAccount != true)
             {
@@ -86,6 +86,47 @@ namespace Bank.Controllers
             }
 
             return NoContent();
+        }
+
+        // PUT api/<AccountController>/5/deposit
+        [HttpPut("{id}/deposit")]
+        public ActionResult<AccountDTO> Depot(int id, [FromBody] decimal amount)
+        {
+            var depotArgent = this._accountService.Depot(id, amount);
+
+            if (depotArgent is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(depotArgent);
+        }
+
+        // PUT api/<AccountController>/5/withdraw
+        [HttpPut("{id}/withdraw")]
+        public ActionResult<AccountDTO> Withdraw(int id, [FromBody] decimal amount)
+        {
+            var withdrawArgent = this._accountService.Withdraw(id, amount);
+
+            if (withdrawArgent is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(withdrawArgent);
+        }
+
+        [HttpPut("{id}/transfer")]
+        public ActionResult<IEnumerable<AccountDTO>> Transfer(int id, [FromBody] TransferRequest request)
+        {
+            var transferArgent = this._accountService.Transfer(id, request);
+
+            if (transferArgent is null)
+            {
+                return NotFound();
+            }
+
+            return Ok(transferArgent);
         }
     }
 }

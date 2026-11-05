@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DataAccess
+namespace DataAccess.Account
 {
     public interface IAccountDataAccess
     {
@@ -10,6 +10,6 @@ namespace DataAccess
         public List<AccountEntity> Select();
         public AccountEntity Select(int id);
         public AccountEntity Modify(AccountEntity entity);
-        public bool Delete(int id);
+        public bool Delete(AccountEntity entity);
     }
 }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace DataAccess;
+namespace DataAccess.Customer;
 
 public class EfCustomerDataAccess : ICustomerDataAccess
 {

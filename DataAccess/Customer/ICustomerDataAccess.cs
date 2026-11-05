@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DataAccess
+namespace DataAccess.Customer
 {
     public interface ICustomerDataAccess
     {

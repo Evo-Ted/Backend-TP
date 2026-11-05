@@ -1,4 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using DataAccess.Account;
+using DataAccess.Customer;
+using DataAccess.Operation;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess
 {
@@ -11,6 +14,7 @@ namespace DataAccess
 
         public DbSet<CustomerEntity> Customers => Set<CustomerEntity>();
         public DbSet<AccountEntity> Accounts => Set<AccountEntity>();
+        public DbSet<OperationEntity> Operation => Set<OperationEntity>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -31,7 +35,10 @@ namespace DataAccess
                 entity.HasKey(account => account.Id);
                 entity.HasIndex(account => account.Iban).IsUnique();
                 entity.Property(account => account.Iban).IsRequired();
-                entity.Property(account => account.Balance).HasPrecision(18, 2).HasDefaultValue(0m);
+                entity.Property(account => account.Balance)
+                    .HasPrecision(18, 2)
+                    .HasDefaultValue(0m);
+                entity.ToTable(table => table.HasCheckConstraint("CK_Account_Balance_NonNegative", "\"Balance\" >= 0"));
                 entity.HasOne(account => account.Customer)
                     .WithMany(customer => customer.Accounts)
                     .HasForeignKey(account => account.CustomerId)

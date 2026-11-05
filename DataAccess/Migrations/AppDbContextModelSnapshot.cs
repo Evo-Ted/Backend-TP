@@ -22,7 +22,7 @@ namespace DataAccess.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("DataAccess.AccountEntity", b =>
+            modelBuilder.Entity("DataAccess.Account.AccountEntity", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -50,10 +50,13 @@ namespace DataAccess.Migrations
                     b.HasIndex("Iban")
                         .IsUnique();
 
-                    b.ToTable("Accounts");
+                    b.ToTable("Accounts", t =>
+                        {
+                            t.HasCheckConstraint("CK_Account_Balance_NonNegative", "\"Balance\" >= 0");
+                        });
                 });
 
-            modelBuilder.Entity("DataAccess.CustomerEntity", b =>
+            modelBuilder.Entity("DataAccess.Customer.CustomerEntity", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -84,9 +87,40 @@ namespace DataAccess.Migrations
                     b.ToTable("Customers");
                 });
 
-            modelBuilder.Entity("DataAccess.AccountEntity", b =>
+            modelBuilder.Entity("DataAccess.Operation.OperationEntity", b =>
                 {
-                    b.HasOne("DataAccess.CustomerEntity", "Customer")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("BalanceAfter")
+                        .HasColumnType("numeric");
+
+                    b.Property<int?>("CounterpartAccountId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Operation");
+                });
+
+            modelBuilder.Entity("DataAccess.Account.AccountEntity", b =>
+                {
+                    b.HasOne("DataAccess.Customer.CustomerEntity", "Customer")
                         .WithMany("Accounts")
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -95,7 +129,7 @@ namespace DataAccess.Migrations
                     b.Navigation("Customer");
                 });
 
-            modelBuilder.Entity("DataAccess.CustomerEntity", b =>
+            modelBuilder.Entity("DataAccess.Customer.CustomerEntity", b =>
                 {
                     b.Navigation("Accounts");
                 });

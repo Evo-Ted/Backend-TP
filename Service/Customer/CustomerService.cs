@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using DataAccess;
+using DataAccess.Customer;
 
-namespace Service
+namespace Service.Customer
 {
     public class CustomerService : ICustomerService
     {

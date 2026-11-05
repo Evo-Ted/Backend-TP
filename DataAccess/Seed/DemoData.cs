@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using DataAccess.Account;
+using DataAccess.Customer;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Seed;
 

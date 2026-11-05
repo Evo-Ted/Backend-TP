@@ -1,6 +1,6 @@
 using DataAccess;
 
-namespace Service;
+namespace Service.Account;
 
 public interface IAccountService
 {
@@ -9,5 +9,8 @@ public interface IAccountService
     public AccountDTO? GetById(int id);
     public AccountDTO CreateAccount(AccountDTO account);
     public AccountDTO UpdateAccount(AccountDTO account);
-    public bool DeleteAccount(int id);
+    public bool DeleteAccount(AccountDTO account);
+    public AccountDTO Depot(int accountId, decimal amount);
+    public AccountDTO Withdraw(int accountId, decimal amount);
+    public List<AccountDTO> Transfer(int accountId1, TransferRequest request);
 }

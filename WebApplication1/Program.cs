@@ -1,6 +1,11 @@
 using DataAccess;
 using DataAccess.Seed;
 using Microsoft.EntityFrameworkCore;
+using Bank.MiddleWare;
+using Service.Account;
+using Service.Customer;
+using DataAccess.Account;
+using DataAccess.Customer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,13 +24,14 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddScoped<Service.ICustomerService, Service.CustomerService>();
-builder.Services.AddScoped<DataAccess.ICustomerDataAccess, DataAccess.EfCustomerDataAccess>();
-builder.Services.AddScoped<Service.IAccountService, Service.AccountService>();
-builder.Services.AddScoped<DataAccess.IAccountDataAccess, DataAccess.EfAccountDataAccess>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<ICustomerDataAccess, EfCustomerDataAccess>();
+builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.AddScoped<IAccountDataAccess, EfAccountDataAccess>();
 
 var app = builder.Build();
 
+// Apply migrations and seed the database in development environment
 if (app.Environment.IsDevelopment())
 {
     await using var scope = app.Services.CreateAsyncScope();
@@ -33,6 +39,10 @@ if (app.Environment.IsDevelopment())
 
     await context.Database.MigrateAsync();
 }
+
+// Middleware for logging requests and responses
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

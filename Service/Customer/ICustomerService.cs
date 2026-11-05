@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Service
+namespace Service.Customer
 {
     public interface ICustomerService
     {
